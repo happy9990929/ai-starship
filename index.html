@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="索拉拉的 AI 星艦講座講義總覽。選一場直播，點進去就能跟著步驟操作、複製示範用的提示詞。">
+<title>索拉拉的 AI 星艦｜講座講義</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #faf8f3;
+    --surface: #fffefa;
+    --ink: #252338;
+    --muted: #585569;
+    --purple: #46338b;
+    --line: #e1dbea;
+    --soft: #f0ebfb;
+    --focus: #8b56de;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1.0625rem/1.82 "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+    overflow-wrap: anywhere;
+  }
+  a { color: var(--purple); text-underline-offset: .2em; }
+  a:hover { text-decoration-thickness: .125em; }
+  a:focus-visible, input:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .wrap { width: min(100% - 2.5rem, 71rem); margin-inline: auto; }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 86% 35%, #3e3479 0%, transparent 55%), linear-gradient(115deg, #171936, #211942 76%);
+    color: #fff;
+    border-bottom: 4px solid #c6b5f2;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    opacity: .22;
+    background-image: radial-gradient(circle, #ccbbff 1px, transparent 1.25px);
+    background-size: 29px 29px;
+    mask-image: linear-gradient(to right, transparent 38%, #000 93%);
+  }
+  .hero-inner { position: relative; padding-block: 2rem clamp(2.5rem, 6vw, 5rem); }
+  .brand {
+    display: inline-flex;
+    gap: .65rem;
+    align-items: center;
+    font-size: .9rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: #eee5ff;
+  }
+  .brand-mark {
+    width: .72rem;
+    height: .72rem;
+    border: 1px solid #ebdfff;
+    transform: rotate(45deg);
+    box-shadow: 0 0 0 3px #b199ff33, 0 0 1rem #ae91ff;
+    background: #cbb6ff;
+  }
+  .hero h1 {
+    max-width: 48rem;
+    margin: clamp(2rem, 5vw, 4rem) 0 .8rem;
+    font-size: clamp(2.15rem, 5.5vw, 4.25rem);
+    line-height: 1.16;
+    letter-spacing: -.045em;
+    font-weight: 800;
+  }
+  .hero h1 span {
+    display: block;
+    margin-top: .62rem;
+    color: #dfd4ff;
+    font-size: .54em;
+    letter-spacing: .025em;
+    line-height: 1.4;
+  }
+  .hero p { max-width: 36rem; margin: .85rem 0 0; color: #eee7fb; }
+  .orbit {
+    position: absolute;
+    z-index: -1;
+    top: 52%;
+    right: clamp(-17rem, -8vw, -4rem);
+    width: clamp(15rem, 44vw, 34rem);
+    aspect-ratio: 2 / 1;
+    transform: translateY(-46%) rotate(-26deg);
+    border: 1px solid #ad99f362;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1.6rem #ae94ff16, 0 0 0 3.25rem #ae94ff12, 0 0 0 5.7rem #ae94ff0d;
+    pointer-events: none;
+  }
+  .orbit::after {
+    content: "";
+    position: absolute;
+    top: 19%;
+    left: 10%;
+    width: .67rem;
+    height: .67rem;
+    border-radius: 50%;
+    background: #e8dfff;
+    box-shadow: 0 0 1.1rem .23rem #c5abff;
+  }
+  main { padding-block: clamp(2rem, 5vw, 3.25rem) 4rem; }
+  .list-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: .75rem 1.5rem;
+    margin-bottom: 1.4rem;
+  }
+  .list-head h2 {
+    margin: 0;
+    padding-left: .75rem;
+    border-left: .24rem solid #9574df;
+    color: #30245b;
+    font-size: clamp(1.45rem, 3.2vw, 2rem);
+    letter-spacing: .025em;
+    line-height: 1.35;
+  }
+  .filter { flex: 0 1 18rem; }
+  .filter label { display: block; margin-bottom: .2rem; font-size: .9rem; color: var(--muted); }
+  .filter input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: .4rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+    background: var(--surface);
+    color: inherit;
+    font: inherit;
+  }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .cards li { min-width: 0; }
+  .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: .55rem;
+    padding: 1.1rem 1.2rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: .8rem;
+    background: var(--surface);
+    color: inherit;
+    text-decoration: none;
+  }
+  .card:hover { border-color: #c3b2ec; background: #fdfaff; box-shadow: 0 .5rem 1.4rem #2b1f5410; }
+  .card-date {
+    display: inline-flex;
+    align-self: start;
+    align-items: center;
+    padding: .1rem .55rem;
+    border-radius: .3rem;
+    background: var(--soft);
+    color: #382969;
+    font-size: .82rem;
+    font-weight: 750;
+    letter-spacing: .06em;
+  }
+  .card h3 { margin: 0; font-size: 1.22rem; line-height: 1.45; color: #30245b; letter-spacing: .01em; }
+  .card h3 span { display: block; margin-top: .2rem; font-size: .8em; font-weight: 650; color: var(--muted); letter-spacing: .02em; }
+  .card p { margin: 0; font-size: .97rem; line-height: 1.75; color: var(--muted); }
+  .card .tags { display: flex; flex-wrap: wrap; gap: .3rem .45rem; margin: .1rem 0 0; padding: 0; list-style: none; font-size: .84rem; color: #4b4263; }
+  .card .tags li { padding: .05rem .5rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+  .card-go { margin-top: auto; padding-top: .55rem; color: var(--purple); font-size: .93rem; font-weight: 750; }
+  .card:hover .card-go { text-decoration: underline; text-decoration-thickness: .125em; text-underline-offset: .2em; }
+  .empty { margin: 1.25rem 0 0; color: var(--muted); }
+  .empty[hidden] { display: none; }
+  footer { border-top: 1px solid var(--line); }
+  .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding-block: 1.15rem; color: var(--muted); font-size: .9rem; }
+  @media (max-width: 38rem) {
+    .wrap { width: calc(100% - 2rem); }
+    .hero-inner { padding-block: 1.45rem 2rem; }
+    .orbit { opacity: .65; right: -12rem; }
+    .filter { flex-basis: 100%; }
+  }
+  @media print {
+    .hero { background: white; color: black; border-color: #444; }
+    .hero h1 span, .hero p, .brand { color: black; }
+    .hero-inner { padding: 0; }
+    .orbit, .filter, footer a { display: none !important; }
+    .card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body id="top">
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div class="orbit" aria-hidden="true"></div>
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>索拉拉的 AI 星艦</div>
+      <h1>講座講義<span>選一場直播，跟著步驟自己做一次</span></h1>
+      <p>每一場直播都有一份學員講義，裡面有操作步驟、示範用的提示詞和素材連結，隨時可以回來複習。</p>
+    </div>
+  </header>
+  <div class="wrap">
+    <main id="main">
+      <div class="list-head">
+        <h2 id="lessons-title">所有講義</h2>
+        <div class="filter" hidden>
+          <label for="lesson-filter">搜尋講義</label>
+          <input id="lesson-filter" type="search" placeholder="輸入標題或關鍵字" autocomplete="off">
+        </div>
+      </div>
+
+      <!-- 新增講義：複製一個 <li>，改日期、檔名、標題、說明與關鍵字即可。 -->
+      <ul class="cards" aria-labelledby="lessons-title">
+        <li data-keywords="Gemini Notebook NotebookLM 語音摘要 播客 簡報 影片摘要 測驗 互動網頁 心智圖 提示詞 飲控 健康">
+          <a class="card" href="20261203.html">
+            <span class="card-date">2026.12.03</span>
+            <h3>Gemini Notebook 實作<span>從讀懂資料到活用內容</span></h3>
+            <p>把網頁、文件和影片匯入同一本筆記本，練習提問並用引用核對答案，再把同一批來源做成語音摘要、簡報、影片摘要、測驗和互動網頁。</p>
+            <ul class="tags">
+              <li>Gemini Notebook</li>
+              <li>素材生成</li>
+              <li>提示詞</li>
+            </ul>
+            <span class="card-go">開啟講義 →</span>
+          </a>
+        </li>
+      </ul>
+
+      <p class="empty" role="status" hidden>找不到符合的講義，換個關鍵字再試一次。</p>
+    </main>
+  </div>
+  <footer><div class="wrap footer-inner"><span>索拉拉的 AI 星艦</span><a href="#top">回到頁首</a></div></footer>
+<script>
+  const filterBox = document.querySelector('.filter');
+  const filterInput = document.getElementById('lesson-filter');
+  const items = [...document.querySelectorAll('.cards > li')];
+  const empty = document.querySelector('.empty');
+
+  for (const item of items) {
+    item.dataset.haystack = `${item.textContent} ${item.dataset.keywords ?? ''}`.toLowerCase();
+  }
+
+  filterBox.hidden = false;
+  filterInput.addEventListener('input', () => {
+    const query = filterInput.value.trim().toLowerCase();
+    let shown = 0;
+    for (const item of items) {
+      const match = !query || item.dataset.haystack.includes(query);
+      item.hidden = !match;
+      if (match) shown += 1;
+    }
+    empty.hidden = shown > 0;
+  });
+</script>
+</body>
+</html>
